@@ -333,8 +333,7 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 1024px),
-       screen and (orientation: landscape) and (max-height: 1024px) and (pointer: coarse) {
+@media screen {
     .request-container {
         margin-top: 100px;
         padding: 0 20px;
@@ -381,12 +380,7 @@ body {
     }
 }
 
-@media screen and (min-width: 1025px) and (not ((orientation: landscape) and (max-height: 1024px) and (pointer: coarse))) {
-    #mobileGenresPanel,
-    #genresPanelBackdrop,
-    #mobileFooter,
-    #mobileGenreView { display: none !important; }
-}
+
 
 /* ── Suggestion bar — desktop ── */
 .suggest-bar {

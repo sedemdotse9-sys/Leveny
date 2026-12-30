@@ -3,10 +3,7 @@ function __isMobileViewport() {
   // rotated to landscape (their short side, now the height, is <=1024
   // and they're a touch device -- this is what keeps a rotated tablet
   // from being mistaken for a small laptop).
-  return window.innerWidth <= 1024 ||
-    (window.matchMedia('(orientation: landscape)').matches &&
-     window.innerHeight <= 1024 &&
-     window.matchMedia('(pointer: coarse)').matches);
+  return true;
 }
 
 /* ============================================================

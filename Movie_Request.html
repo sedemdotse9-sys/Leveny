@@ -20,15 +20,10 @@
     ============================================================ */
 
     /* ---- Hide ALL mobile elements on desktop ---- */
-    @media screen and (min-width: 1025px) and (pointer: fine) {
-      #mobReqHeader,
-      #mobReqPage,
-      #mobReqBottomNav { display: none !important; }
-    }
+    
 
     /* Keep the mobile form on a touch tablet after it rotates to landscape. */
-    @media screen and (max-width: 1024px),
-           screen and (orientation: landscape) and (max-height: 1024px) and (pointer: coarse) {
+    @media screen {
 
       /* ---- Hide ALL desktop elements ---- */
       header,
@@ -610,88 +605,12 @@
 <link href="/favicon/favicon.ico" rel="shortcut icon"/>
 <link href="/favicon/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="/favicon/site.webmanifest" rel="manifest"/>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&amp;display=swap" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="css/unified.css" rel="stylesheet"/>
+</head>
 <body>
 <!-- ============================================================
        DESKTOP LAYOUT — completely unchanged
   ============================================================ -->
-<header>
-<nav class="nav_bar">
-<h2 class="logo">
-<a href="index.html" style="text-decoration: none; color: white;">Leveny</a>
-</h2>
-<ul class="nav_links" style='font-family: "Roboto Slab", Rockwell, sans-serif;'>
-<a href="index.html"><i class="fas fa-home"></i>Home</a>
-<a href="Genres.html"><i class="fa-solid fa-compact-disc"></i>Genres</a>
-<a href="Movie_Request.html"><i class="fas fa-envelope"></i>Request</a>
-<a href="comments.html"><i class="fa-solid fa-comments"></i>Comments</a>
-</ul>
-<div class="search-box">
-<input id="searchInput" placeholder="Search movies..." type="text"/>
-<button><i class="fas fa-search"></i></button>
-<div class="search-dropdown" id="searchDropdown"></div>
-</div>
-</nav>
-<hr/>
-</header>
-<main class="request-container">
-<section class="request-hero">
-<h1><i class="fas fa-film"></i> Request Center</h1>
-<p>Can't find a movie on Leveny? Tell us what you're looking for and we'll try to add it.</p>
-</section>
-<section class="request-form-section">
-<form action="https://formspree.io/f/xgoyjjgj" class="request-form" id="movieRequestForm" method="POST">
-<input name="_subject" type="hidden" value="🎬 New Movie Request - Leveny"/>
-<input name="requestType" type="hidden" value="new-movie"/>
-<input name="_gotcha" style="display:none !important;" type="text"/>
-<h2 class="form-title"><i class="fas fa-plus-circle"></i> Request a New Movie</h2>
-<p class="form-description">Can't find a movie? Request it and we'll try to add it to Leveny.</p>
-<div class="form-group">
-<label for="movieTitle"><i class="fas fa-heading"></i> Movie Title *</label>
-<input id="movieTitle" name="movieTitle" placeholder="e.g., Interstellar" required="" type="text"/>
-</div>
-<div class="form-group">
-<label for="releaseYear"><i class="fas fa-calendar-alt"></i> Release Year</label>
-<input id="releaseYear" max="2026" min="1900" name="releaseYear" placeholder="e.g., 2023" type="number"/>
-</div>
-<div class="form-group">
-<label for="movieGenre"><i class="fas fa-tags"></i> Genre</label>
-<select id="movieGenre" name="movieGenre">
-<option disabled="" selected="" value="">Select a genre</option>
-<option value="action">Action</option>
-<option value="thriller">Thriller</option>
-<option value="musical">Musical</option>
-<option value="drama">Drama</option>
-<option value="sci-fi">Sci-Fi</option>
-<option value="horror">Horror</option>
-<option value="animation">Animation</option>
-<option value="fantasy">Fantasy</option>
-<option value="romance">Romance</option>
-<option value="superhero">Superhero</option>
-<option value="family">Family</option>
-<option value="other">Other</option>
-</select>
-</div>
-<div class="form-buttons">
-<button class="submit-btn" type="submit"><i class="fas fa-paper-plane"></i> Submit Movie Request</button>
-<button class="reset-btn" type="reset"><i class="fas fa-redo"></i> Clear Form</button>
-</div>
-</form>
-</section>
-<section class="request-info">
-<h2><i class="fas fa-info-circle"></i> How It Works</h2>
-<div class="info-cards">
-<div class="info-card"><i class="fas fa-pencil-alt"></i><h3>Fill the Form</h3><p>Give us the movie title and any details you know, like the year or genre.</p></div>
-<div class="info-card"><i class="fas fa-clipboard-check"></i><h3>We Review</h3><p>Our team checks availability and works on adding your request.</p></div>
-<div class="info-card"><i class="fas fa-check-circle"></i><h3>Request Fulfilled</h3><p>We'll notify you once your request is processed and available.</p></div>
-</div>
-<div class="info-cards">
-<div class="info-card"><i class="fas fa-plus-circle"></i><h3>New Movies</h3><p>Request movies not yet in our library. We'll work on licensing.</p></div>
-<div class="info-card"><i class="fas fa-clock"></i><h3>Processing Time</h3><p>Requests typically processed within 3-5 business days.</p></div>
-</div>
-<p class="note"><i class="fas fa-exclamation-triangle"></i> We cannot guarantee all requests due to licensing restrictions and availability.</p>
-</section>
-</main>
 <!-- ============================================================
        MOBILE LAYOUT
   ============================================================ -->
@@ -842,8 +761,7 @@
      GENRES PANEL + GENRE RESULTS VIEW
      Mirrors index.html behaviour on the Request page.
   ============================================================ */
-  @media screen and (max-width: 1024px),
-         screen and (orientation: landscape) and (max-height: 1024px) and (pointer: coarse) {
+  @media screen {
     /* Backdrop */
     #genresPanelBackdrop {
       display: none;
@@ -1060,14 +978,7 @@
   </style>
 <script>
 function __isMobileViewport() {
-  // True for phones/tablets in portrait (width <=1024) AND for tablets
-  // rotated to landscape (their short side, now the height, is <=1024
-  // and they're a touch device -- this is what keeps a rotated tablet
-  // from being mistaken for a small laptop).
-  return window.innerWidth <= 1024 ||
-    (window.matchMedia('(orientation: landscape)').matches &&
-     window.innerHeight <= 1024 &&
-     window.matchMedia('(pointer: coarse)').matches);
+  return true;
 }
 
   document.getElementById('mobileGenresPanel').style.visibility = 'hidden';

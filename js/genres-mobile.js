@@ -3,10 +3,7 @@ function __isMobileViewport() {
   // rotated to landscape (their short side, now the height, is <=1024
   // and they're a touch device -- this is what keeps a rotated tablet
   // from being mistaken for a small laptop).
-  return window.innerWidth <= 1024 ||
-    (window.matchMedia('(orientation: landscape)').matches &&
-     window.innerHeight <= 1024 &&
-     window.matchMedia('(pointer: coarse)').matches);
+  return true;
 }
 
 /* ============================================================
@@ -30,7 +27,7 @@ function __isMobileViewport() {
 
 if (__isMobileViewport()) {
 
-    const MOVIES_PER_PAGE = 18; // 2 columns × 9 rows
+    const MOVIES_PER_PAGE = window.innerWidth >= 1025 ? 20 : 18; // 4 x 5 desktop, 2 x 9 phone
 
     /* moviesByGenre is defined in genres.js.
        On index.html it won't exist, so we build our own
