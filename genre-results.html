@@ -17,10 +17,7 @@
     ============================================================ */
 
     /* ---- Hide on desktop ---- */
-    @media screen and (min-width: 1025px) and (not ((orientation: landscape) and (max-height: 1024px) and (pointer: coarse))) {
-      #grPage, #grHeader, #grBottomNav { display: none !important; }
-      body::after { display: none !important; }
-    }
+    
 
     /* ============================================================
        CSS VARIABLES — set by JS from genre map
@@ -37,7 +34,7 @@
     /* ============================================================
        MOBILE ONLY
     ============================================================ */
-    @media screen and (max-width: 768px) {
+    @media screen {
 
       /* BODY */
       body {
@@ -516,7 +513,8 @@
 <link href="/favicon/favicon.ico" rel="shortcut icon"/>
 <link href="/favicon/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="/favicon/site.webmanifest" rel="manifest"/>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&amp;display=swap" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="css/unified.css" rel="stylesheet"/>
+</head>
 <body>
 <!-- ============================================================
        MOBILE LAYOUT
@@ -601,14 +599,7 @@
 <script src="js/movies.js"></script>
 <script>
 function __isMobileViewport() {
-  // True for phones/tablets in portrait (width <=1024) AND for tablets
-  // rotated to landscape (their short side, now the height, is <=1024
-  // and they're a touch device -- this is what keeps a rotated tablet
-  // from being mistaken for a small laptop).
-  return window.innerWidth <= 1024 ||
-    (window.matchMedia('(orientation: landscape)').matches &&
-     window.innerHeight <= 1024 &&
-     window.matchMedia('(pointer: coarse)').matches);
+  return true;
 }
 
   (function () {
@@ -631,7 +622,7 @@ function __isMobileViewport() {
       drama:   { label: 'Drama',    icon: '<i class="fas fa-masks-theater"       style="color:#b07d4f;"></i>', accent: '#b07d4f', glow: 'rgba(176,125,79,0.45)',  glowLt: 'rgba(176,125,79,0.22)',  dim: 'rgba(176,125,79,0.13)',  dimLt: 'rgba(176,125,79,0.20)',  soft: '#f3ece5' },
     };
 
-    const PAGE_SIZE = 18; // 2 cols × 9 rows
+    const PAGE_SIZE = window.innerWidth >= 1025 ? 20 : 18; // 2 cols × 9 rows
 
     /* ============================================================
        READ GENRE FROM URL
@@ -822,8 +813,5 @@ function __isMobileViewport() {
 
   })();
   </script>
-<footer class="copyright">
-<a href="../disclaimer.html">Disclaimer</a><span> | Copyright © 2026 Leveny. All rights reserved.</span>
-</footer>
 </body>
 </html>

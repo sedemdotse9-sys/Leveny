@@ -16,90 +16,9 @@
 <link href="/favicon/favicon.ico" rel="shortcut icon"/>
 <link href="/favicon/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
 <link href="/favicon/site.webmanifest" rel="manifest"/>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&amp;display=swap" rel="stylesheet"/></head>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="../css/unified.css" rel="stylesheet"/>
+</head>
 <body data-current-movie="game_of_thrones_series.html">
-<!-- ============================================================
-      DESKTOP LAYOUT
-  ============================================================ -->
-<header>
-<nav class="nav_bar">
-<h2 class="logo">Leveny</h2>
-<ul class="nav_links">
-<a href="../index.html"><i class="fas fa-home"></i>Home</a>
-<li class="shared-dropdown">
-<a class="genre-link" href="../genres.html">
-<i class="fa-solid fa-compact-disc"></i>Genres
-                </a>
-<span class="dropdown-arrow" id="genreDropdownArrow">
-<i class="fas fa-chevron-down"></i>
-</span>
-<div class="dropdown-content" id="genreDropdown">
-<a href="../genres.html#action"><i class="fas fa-explosion" style="color:#3498db;"></i> Action &amp; Adventure</a>
-<a href="../genres.html#superhero"><i class="fas fa-mask" style="color:#e74c3c;"></i> Superhero</a>
-<a href="../genres.html#animation"><i class="fas fa-dragon" style="color:#f39c12;"></i> Animation</a>
-<a href="../genres.html#fantasy"><i class="fas fa-hat-wizard" style="color:#9b59b6;"></i> Fantasy</a>
-<a href="../genres.html#scifi"><i class="fas fa-robot" style="color:#1abc9c;"></i> Sci-Fi</a>
-<a href="../genres.html#family"><i class="fas fa-child" style="color:#2ecc71;"></i> Family</a>
-<a href="../genres.html#thriller"><i class="fas fa-search" style="color:#95a5a6;"></i> Thriller</a>
-<a href="../genres.html#horror"><i class="fas fa-ghost" style="color:#e74c3c;"></i> Horror</a>
-<a href="../genres.html#musical"><i class="fas fa-music" style="color:#e84393;"></i> Musical</a>
-<a href="../genres.html#romance"><i class="fas fa-heart" style="color:#ff4d6d;"></i> Romance</a>
-<a href="../genres.html#drama"><i class="fas fa-masks-theater" style="color:#b07d4f;"></i> Drama</a>
-</div>
-</li>
-<a href="../Movie_Request.html"><i class="fas fa-envelope"></i>Request</a>
-<a href="../comments.html"><i class="fa-solid fa-comments"></i>Comments</a>
-</ul>
-</nav>
-<hr/>
-</header>
-<main class="movie-page">
-<section class="video-section">
-<div class="frost-wrap" id="frostWrap">
-<!-- IMDb ID: tt0944947 -->
-<iframe allow="autoplay; fullscreen" allowfullscreen="" frameborder="0" height="450" src="https://vidsrc.me/embed/tv/tt0944947/1/1" width="100%">
-</iframe>
-<div class="frost-click" id="frostClick"></div>
-</div>
-<div class="episode-select-bar" id="episodeSelectBar">
-<div class="select-pill" id="seasonPillDesktop">
-<span class="select-pill-label" id="seasonLabelDesktop">Season 1</span>
-<i class="fas fa-chevron-down select-pill-chevron"></i>
-<div class="select-panel" id="seasonPanelDesktop"></div>
-</div>
-<div class="select-pill" id="episodePillDesktop">
-<span class="select-pill-label" id="episodeLabelDesktop">Episode 1</span>
-<i class="fas fa-chevron-down select-pill-chevron"></i>
-<div class="select-panel" id="episodePanelDesktop"></div>
-</div>
-</div>
-<div class="episode-title-display" id="episodeTitleDesktop" style="display:none;"></div>
-<button class="download-btn">
-<a download="" href="https://d12.o2tv.org/Game%20of%20Thrones/Season%2001/Game%20of%20Thrones%20-%20S01E01%20-%201%20(O2TvSeries.Com)%20otv-eju68.mp4">
-<i class="fa fa-download"></i> Download
-        </a>
-</button>
-<a class="broken-link" data-movie="GAME OF THRONES" href="#">
-<i class="fas fa-triangle-exclamation"></i> Broken download link?
-    </a>
-</section>
-<section class="details-section">
-<h3 class="movie-title">GAME OF THRONES</h3>
-<div class="search-box">
-<input id="searchInput" placeholder="Search movies..." type="text"/>
-<button><i class="fas fa-search"></i></button>
-<div class="search-dropdown" id="searchDropdown"></div>
-</div>
-<p class="info">
-        2011  |  <span id="infoRuntime">30mins 00secs</span>  |  Fantasy <span id="infoEpisodeTitle"></span>
-      </p>
-<p class="summary" id="episodeSummaryDesktop">
-        The series begins with the Night's Watch encountering the terrifying White Walkers beyond the Wall. One of them escapes, but as a fugitive, Lord Eddard "Ned" Stark beheads him at Winterfell. There, the Starks find six direwolves, who share the same fate as Jon Snow .
-      </p>
-<div class="related-movies"></div>
-
-</section>
-</main>
 <!-- ============================================================
       MOBILE LAYOUT
   ============================================================ -->
@@ -298,10 +217,7 @@
 </script>
 <script>
 function __isMobileViewport() {
-  return window.innerWidth <= 1024 ||
-    (window.matchMedia('(orientation: landscape)').matches &&
-     window.innerHeight <= 1024 &&
-     window.matchMedia('(pointer: coarse)').matches);
+  return true;
 }
 
     (function () {
@@ -333,9 +249,6 @@ function __isMobileViewport() {
       this.classList.add('unblurred');
     });
   </script>
-<footer class="copyright">
-<a href="../disclaimer.html">Disclaimer</a><span> | Copyright © 2026 Leveny. All rights reserved.</span>
-</footer>
 <script>
     document.getElementById('frostClick')?.addEventListener('click', function () {
       document.getElementById('frostWrap').classList.add('unblurred');

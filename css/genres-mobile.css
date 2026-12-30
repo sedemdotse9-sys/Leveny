@@ -5,7 +5,7 @@
    with #f5c518 yellow accent. No glassmorphism.
 ============================================================ */
 
-@media screen and (max-width: 768px) {
+@media screen {
 
     /* ============================================================
        GENRE RESULTS VIEW
@@ -238,17 +238,13 @@
     }
 }
 
-@media screen and (min-width: 1025px) and (not ((orientation: landscape) and (max-height: 1024px) and (pointer: coarse))) {
-    #mobileFooter,
-    #mobileGenreView { display: none !important; }
-}
+
 
 body.genre-active #mobileMoviesPagination {
     display: none !important;
 }
 
-@media screen and (max-width: 1024px),
-       screen and (orientation: landscape) and (max-height: 1024px) and (pointer: coarse) {
+@media screen {
 
     /* ============================================================
        FOOTER

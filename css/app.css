@@ -570,38 +570,7 @@ body.dark-mode .app-footer a {
 /* ============================================================
    DESKTOP (≥1025px)
 ============================================================ */
-@media screen and (min-width: 1025px) {
 
-    .app-main {
-        padding-top: 100px;
-        padding-bottom: 30px;
-    }
-
-    .app-main-inner {
-        padding: 0 40px;
-        max-width: 1100px;
-    }
-
-    .app-page-title {
-        font-size: 38px;
-    }
-
-    .downloads-grid {
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 20px;
-    }
-
-    /* No bottom nav to clear on desktop, so the footer doesn't
-       need the extra bottom padding reserved for it on mobile. */
-    .app-footer {
-        padding: 20px 12px;
-    font-size: 15px;
-}
-
-    .sidebar-fab {
-        bottom: 24px;
-    }
-}
 
 /* ============================================================
    Small Laptops / Narrow Desktops (1025px – 1440px)
@@ -610,37 +579,12 @@ body.dark-mode .app-footer a {
    straight from the big-screen 450px/38px values to the tablet
    breakpoint below. Has no effect above 1440px.
 ============================================================ */
-@media screen and (min-width: 1025px) and (max-width: 1440px) {
-    .app-main-inner {
-        padding: 0 clamp(20px, 3.5vw, 40px);
-        max-width: 100%;
-    }
 
-    .app-page-title {
-        font-size: clamp(28px, 3vw, 38px);
-        margin-left: clamp(12px, 2vw, 30px);
-    }
-
-    .downloads-empty {
-        margin-left: clamp(120px, 28vw, 450px);
-        padding: clamp(40px, 6vw, 60px) 20px;
-    }
-
-    .downloads-grid {
-        grid-template-columns: repeat(auto-fill, minmax(clamp(130px, 12vw, 160px), 1fr));
-        gap: clamp(14px, 1.8vw, 20px);
-    }
-
-    .sidebar-fab {
-        left: clamp(12px, 1.6vw, 16px);
-        bottom: clamp(18px, 2.4vw, 24px);
-    }
-}
 
 /* ============================================================
    Large Tablets (1024px and below)
 ============================================================ */
-@media screen and (max-width: 1024px) {
+@media screen {
     .app-main-inner {
         padding: 0 20px;
     }
@@ -830,7 +774,7 @@ body.dark-mode .app-footer a {
    Notch-safe padding for the sidebar + FAB on mobile
 ============================================================ */
 @supports (padding: max(0px)) {
-    @media screen and (max-width: 1024px) {
+    @media screen {
         .app-sidebar {
             padding-left: env(safe-area-inset-left);
         }

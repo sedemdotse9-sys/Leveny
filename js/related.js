@@ -34,7 +34,7 @@
 
     const DESKTOP_TOP_COUNT = 2;         // under the movie description
     const DESKTOP_UNDER_LINK_COUNT = 2;  // under "Broken download link?"
-    const MOBILE_RELATED_COUNT = 4;      // total on mobile
+    const MOBILE_RELATED_COUNT = window.innerWidth >= 1025 ? 5 : 6;      // total on mobile
     const MIN_TITLE_KEY_LENGTH = 3;      // guards against over-matching on very short/stripped keys
 
     function fileName(href) {

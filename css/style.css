@@ -1151,18 +1151,7 @@ img {
 } 
 
 /* ---- Hide ALL mobile elements on desktop ---- */
-@media screen and (min-width: 1025px) and (not ((orientation: landscape) and (max-height: 1024px) and (pointer: coarse))) {
-    #mobHeader,
-    #mobMovieSearchBar,
-    #mobPage,
-    #mobBottomNav,
-    #mobGenrePanel,
-    #mobGenreBackdrop,
-    #mobFooter { display: none !important;
-    font-size: 15px;
-    text-align: center;
-}
-}
+
 
 /* === AUTO-INJECTED v3.4: under-link posters === */
 /* Two posters under "Broken download link?". The row is the same

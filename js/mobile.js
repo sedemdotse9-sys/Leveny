@@ -4,10 +4,7 @@ function __isMobileViewport() {
   // rotated to landscape (their short side, now the height, is <=1024
   // and they're a touch device -- this is what keeps a rotated tablet
   // from being mistaken for a small laptop).
-  return window.innerWidth <= 1024 ||
-    (window.matchMedia('(orientation: landscape)').matches &&
-     window.innerHeight <= 1024 &&
-     window.matchMedia('(pointer: coarse)').matches);
+  return true;
 }
 
 /* ============================================================
@@ -282,7 +279,7 @@ function cap(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-const PAGE_SIZE = 24;
+const PAGE_SIZE = window.innerWidth >= 1025 ? 25 : 24;
 const HOME_PAGE_KEY = 'leveny-home-page';   // ★ CHANGED — new constant for storage key
 let currentMovieList = allMovies;
 let currentPage = 1;

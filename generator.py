@@ -12,6 +12,8 @@ below (sourced from the site's own shared genre dropdown menu).
 """
 
 import re
+
+from leveny_layout import unify_css, unify_html
 import os
 import json
 
@@ -1096,7 +1098,7 @@ def build_html(data):
     html = html.replace("__YEAR__", str(data["year"]))
     html = html.replace("__RUNTIME__", str(data["runtime"]))
     html = html.replace("__GENRE_LABEL__", genre_meta["label"])
-    return html
+    return unify_html(html)
 
 
 def build_css(data):
@@ -1117,7 +1119,7 @@ def build_css(data):
     css = css.replace("__SOFT_BG__", soft_tint(accent))
     css = css.replace("__BACKGROUND_PATH__", data["background_path"])
     css = css.replace("__ACCENT__", accent)
-    return css
+    return unify_css(css)
 
 
 def build_movies_js_entry(data):
@@ -1499,7 +1501,7 @@ def build_series_html(data):
     html = html.replace("__RUNTIME__", str(initial_runtime))
     html = html.replace("__GENRE_LABEL__", genre_meta["label"])
     html = html.replace("__SERIES_DATA_JSON__", _series_json_blob(data))
-    return html
+    return unify_html(html)
 
 
 def parse_series_data(html_text):

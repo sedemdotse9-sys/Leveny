@@ -145,6 +145,8 @@ document.addEventListener("DOMContentLoaded", () => {
     searchDropdown.style.display = "block";
   };
 
+  // old desktop search box: absent on pages using the phone layout
+  if (searchInput && searchDropdown) {
   searchInput.addEventListener("input", () => {
     const query = searchInput.value.trim().toLowerCase();
     if (!query) return clearDropdown();
@@ -159,6 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
       clearDropdown();
     }
   });
+  }
 
 });
 
@@ -428,7 +431,8 @@ document.head.appendChild(noTapHighlight);
                     display: flex;
                     flex-direction: column;
                     align-items: center;
-                    justify-content: center;
+                    justify-content: flex-start;
+                    padding-top: 220px;
                     gap: 14px;
                     text-align: center;
                     color: #fff;
@@ -444,9 +448,9 @@ document.head.appendChild(noTapHighlight);
         }
 
         // Remove the video so nothing plays behind the message.
-        document.querySelectorAll('.video-section iframe').forEach(f => f.removeAttribute('src'));
+        document.querySelectorAll('#mobVideoWrap iframe').forEach(f => f.removeAttribute('src'));
 
-        const main = document.querySelector('main.movie-page');
+        const main = document.getElementById('mobPage');
         if (!main) return;
         main.style.position = 'relative';
 

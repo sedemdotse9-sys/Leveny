@@ -1,0 +1,92 @@
+/* Wide-screen sizing for pages that use the phone layout everywhere.
+   Phones and tablets (1024px and below) are not affected. */
+@media screen and (min-width: 1025px) {
+    :root { --page-width: 1100px; --page-gutter: max(16px, calc((100% - var(--page-width)) / 2)); }
+
+    /* header and bottom bar span the window, contents line up with the page */
+    #mobileHeader, #mobileBottomNav { padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
+
+    #mobileSearchWrapper, #mobileSearchResults, #mobileFeatured, .mob-section-label,
+    #mobileMoviesSection, #mobileMoviesPagination, #mobileFooter, #mobileGenreView {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: var(--page-width);
+        margin-left: auto;
+        margin-right: auto;
+        color: #111;
+    }
+    #mobileMoviesSection, .mob-section-label { padding-left: 0; padding-right: 0; }
+    #mobileSearchWrapper { margin-top: 16px; }
+    #mobileFeatured { height: 420px; }
+    .featured-slide-info { padding: 40px 32px 28px; }
+    .featured-slide-title { font-size: 48px; }
+    .featured-slide-btn { margin-left: 0; }
+
+    #mobileMoviesSection, #mobileGenreGrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 18px; }
+    .mob-card-title { font-size: 15px; }
+    .mob-card-genre { font-size: 13px; }
+    .mob-card:hover { transform: translateY(-4px); box-shadow: 0 0 18px var(--accent-glow); }
+
+    #mobileGenresPanel { max-width: var(--page-width); margin: 0 auto; }
+    .mob-genre-grid { grid-template-columns: repeat(6, 1fr); }
+    .mob-genre-item, .mob-page-btn, #mobileFeatured { cursor: pointer; }
+}
+
+/* Movie, series, genre, request and comments pages */
+@media screen and (min-width: 1025px) {
+    body #mobHeader, body #mobBottomNav, body #grHeader, body #grBottomNav,
+    body #mobReqHeader, body #mobReqBottomNav { padding-left: var(--page-gutter); padding-right: var(--page-gutter); }
+
+    body #mobMovieSearchBar, body #mobPage, body #grPage, body #mobReqPage {
+        box-sizing: border-box; width: 100%; max-width: var(--page-width);
+        margin-left: auto; margin-right: auto;
+    }
+    body #mobMovieSearchBar { margin-top: 16px; }
+    body #mobPage, body #grPage { padding-left: 0; padding-right: 0; }
+
+    body #mobVideoWrap iframe, body #mobVideoWrap video { height: min(619px, 68vh); }
+    body #mobRelatedGrid, body #grGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    body .mob-related-card-title, body .gr-card-title { font-size: 15px; }
+
+    body #mobGenrePanel, body #grGenrePanel { max-width: var(--page-width); margin: 0 auto; }
+    body #mobGenrePanel > div, body #grGenrePanel > div { grid-template-columns: repeat(6, 1fr) !important; }
+
+    body .app-main-inner { max-width: var(--page-width); margin-left: auto; margin-right: auto; }
+    body #mobDownloadBtn, body .mob-broken-link, body .mob-genre-pill, body .mob-related-card, body .gr-card { cursor: pointer; }
+}
+
+/* === layout fixes 1 === */
+/* keep the scrollbar's space, so opening Genres doesn't shift the page */
+html { scrollbar-gutter: stable; }
+
+/* search results overlap the content below */
+body #mobileSearchResults {
+    position: absolute; left: 0; right: 0; margin: -6px auto 0;
+    box-sizing: border-box; width: calc(100% - 24px); max-width: 1100px;
+}
+
+/* darker page numbers in light mode */
+body:not(.dark-mode) .mob-page-btn:not(.active),
+body:not(.dark-mode) .gr-page-btn:not(.active) {
+    color: #111 !important; border-color: rgba(0,0,0,0.35) !important;
+}
+
+/* 3 per row on phones and tablets */
+body #mobileMoviesSection, body #mobileGenreGrid, body #grGrid, body #mobRelatedGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px;
+}
+@media screen and (max-width: 1024px) {
+    body .mob-card-info, body .mob-related-card-info, body .gr-card-info { padding: 6px 6px 8px; }
+    body .mob-card-title, body .mob-related-card-title, body .gr-card-title { font-size: 11px; }
+    /* Movie / Series tag goes under the title so the title has room */
+    body .mob-card-title.mob-card-title-flex { flex-direction: column; align-items: flex-start; }
+    body .mob-card-title-name { max-width: 100%; }
+    body .mob-card-title .type-tag, body .mob-card-title .leveny-tag-stack { margin-left: 0; }
+}
+
+/* 5 per row on desktop */
+@media screen and (min-width: 1025px) {
+    body #mobileMoviesSection, body #mobileGenreGrid, body #grGrid, body #mobRelatedGrid {
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 16px;
+    }
+}
