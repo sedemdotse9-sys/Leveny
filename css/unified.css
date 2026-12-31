@@ -13,7 +13,7 @@
         max-width: var(--page-width);
         margin-left: auto;
         margin-right: auto;
-        color: #111;
+        color: white;
     }
     #mobileMoviesSection, .mob-section-label { padding-left: 0; padding-right: 0; }
     #mobileSearchWrapper { margin-top: 16px; }
@@ -73,7 +73,7 @@ body:not(.dark-mode) .gr-page-btn:not(.active) {
 
 /* 3 per row on phones and tablets */
 body #mobileMoviesSection, body #mobileGenreGrid, body #grGrid, body #mobRelatedGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px;
 }
 @media screen and (max-width: 1024px) {
     body .mob-card-info, body .mob-related-card-info, body .gr-card-info { padding: 6px 6px 8px; }
@@ -87,6 +87,6 @@ body #mobileMoviesSection, body #mobileGenreGrid, body #grGrid, body #mobRelated
 /* 5 per row on desktop */
 @media screen and (min-width: 1025px) {
     body #mobileMoviesSection, body #mobileGenreGrid, body #grGrid, body #mobRelatedGrid {
-        grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 16px;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px;
     }
 }
