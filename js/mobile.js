@@ -279,7 +279,7 @@ function cap(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-const PAGE_SIZE = window.innerWidth >= 1025 ? 25 : 24;
+const PAGE_SIZE = window.innerWidth >= 1025 ? 24 : 24;
 const HOME_PAGE_KEY = 'leveny-home-page';   // ★ CHANGED — new constant for storage key
 let currentMovieList = allMovies;
 let currentPage = 1;
