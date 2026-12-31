@@ -13,7 +13,6 @@
         max-width: var(--page-width);
         margin-left: auto;
         margin-right: auto;
-        color: white;
     }
     #mobileMoviesSection, .mob-section-label { padding-left: 0; padding-right: 0; }
     #mobileSearchWrapper { margin-top: 16px; }
@@ -89,4 +88,100 @@ body #mobileMoviesSection, body #mobileGenreGrid, body #grGrid, body #mobRelated
     body #mobileMoviesSection, body #mobileGenreGrid, body #grGrid, body #mobRelatedGrid {
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 16px;
     }
+}
+
+/* === layout fixes 2 === */
+/* "All Movies" and the copyright line follow the theme */
+body .mob-section-label, body #mobileFooter { color: #111 !important; }
+body.dark-mode .mob-section-label, body.dark-mode #mobileFooter { color: #fff !important; }
+/* the Request page keeps its own heading colour */
+body #mobReqPage .mob-section-label { color: rgba(200,200,255,0.75) !important; }
+
+/* movie and series pages: logo as light as the homepage logo */
+body #mobHeader .mob-logo { font-weight: 400 !important; }
+body:not(.dark-mode) #mobHeader .mob-logo { text-shadow: none !important; }
+
+/* movie and series pages: bottom buttons sit like the homepage's, in both themes */
+body #mobBottomNav { height: 62px; padding-top: 0 !important; }
+body #mobBottomNav .mob-movie-nav-item { flex: 1; justify-content: center; gap: 3px; padding: 8px 0; }
+body #mobBottomNav .mob-movie-nav-item i { font-size: 20px; }
+body #mobBottomNav .mob-movie-nav-item span { font-family: "Roboto Slab", Rockwell, sans-serif; font-size: 10px; font-weight: 600; }
+@media screen and (min-width: 1025px) {
+    body #mobBottomNav, body.dark-mode #mobBottomNav {
+        padding-left: var(--page-gutter) !important; padding-right: var(--page-gutter) !important;
+    }
+}
+
+/* ---- one Genres slide-up everywhere (the Request page's look) ---- */
+body #mobileBottomNav, body #mobBottomNav, body #grBottomNav { z-index: 1400 !important; }
+
+body #genresPanelBackdrop, body #mobGenreBackdrop, body #grGenreBackdrop {
+    display: block !important; position: fixed !important;
+    top: 0 !important; left: 0 !important; right: 0 !important; bottom: 62px !important;
+    background: rgba(0,0,0,0.55) !important; z-index: 1100 !important;
+    -webkit-backdrop-filter: blur(4px) !important; backdrop-filter: blur(4px) !important;
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.38s cubic-bezier(0.32,0.72,0,1), visibility 0s linear 0.38s !important;
+}
+body #genresPanelBackdrop.open {
+    opacity: 1; visibility: visible;
+    transition: opacity 0.38s cubic-bezier(0.32,0.72,0,1), visibility 0s !important;
+}
+body:has(#mobGenrePanel[style*="translateY(0"]) #mobGenreBackdrop,
+body:has(#grGenrePanel[style*="translateY(0"]) #grGenreBackdrop {
+    opacity: 1; visibility: visible;
+    transition: opacity 0.38s cubic-bezier(0.32,0.72,0,1), visibility 0s !important;
+}
+
+body #mobileGenresPanel, body #mobGenrePanel, body #grGenrePanel {
+    display: block !important; animation: none !important;
+    position: fixed !important; bottom: 62px !important; left: 0 !important; right: 0 !important;
+    z-index: 1200 !important;
+    border-radius: 24px 24px 0 0 !important; padding: 20px 16px 32px !important;
+    background: rgba(10,10,18,0.96) !important;
+    -webkit-backdrop-filter: blur(24px) !important; backdrop-filter: blur(24px) !important;
+    border-top: 1px solid rgba(140,140,220,0.18) !important;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.70) !important;
+    visibility: hidden !important;
+    transition: transform 0.38s cubic-bezier(0.32,0.72,0,1), visibility 0s linear 0.38s !important;
+}
+body #mobileGenresPanel { transform: translateY(100%); }
+body #mobileGenresPanel.open { transform: translateY(0); }
+body #mobileGenresPanel.open,
+body #mobGenrePanel[style*="translateY(0"], body #grGenrePanel[style*="translateY(0"] {
+    visibility: visible !important;
+    transition: transform 0.38s cubic-bezier(0.32,0.72,0,1), visibility 0s !important;
+}
+
+body #mobileGenresPanel h3, body #mobGenrePanel h3, body #grGenrePanel h3 {
+    font-family: "Roboto Slab", Rockwell, sans-serif !important;
+    font-size: 16px !important; font-weight: 700 !important; line-height: normal !important;
+    color: rgba(200,200,255,0.80) !important; text-shadow: none !important;
+    margin: 0 0 18px !important; text-align: center !important;
+}
+body #mobileGenresPanel .mob-genre-grid, body #mobGenrePanel > div, body #grGenrePanel > div {
+    display: grid; grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important;
+}
+@media screen and (min-width: 1025px) {
+    body #mobileGenresPanel .mob-genre-grid, body #mobGenrePanel > div, body #grGenrePanel > div {
+        grid-template-columns: repeat(6, 1fr) !important;
+    }
+}
+body #mobileGenresPanel .mob-genre-item, body #mobGenrePanel .mob-genre-pill, body #grGenrePanel .mob-genre-pill {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px; padding: 14px 8px; border-radius: 16px; text-decoration: none; cursor: pointer; line-height: normal;
+    font-family: "Roboto Slab", Rockwell, sans-serif; font-size: 11px; font-weight: 100;
+    color: rgba(200,200,230,0.80); background: rgba(20,20,36,0.70);
+    border: 1px solid rgba(140,140,220,0.14);
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+body #mobileGenresPanel .mob-genre-item span, body #mobGenrePanel .mob-genre-pill span,
+body #grGenrePanel .mob-genre-pill span {
+    font: inherit !important; color: inherit !important; text-align: center;
+}
+body #mobileGenresPanel .mob-genre-item i, body #mobGenrePanel .mob-genre-pill i,
+body #grGenrePanel .mob-genre-pill i { font-size: 22px; }
+body #mobileGenresPanel .mob-genre-item:active, body #mobGenrePanel .mob-genre-pill:active,
+body #grGenrePanel .mob-genre-pill:active {
+    transform: scale(0.95); background: rgba(100,100,200,0.18); border-color: rgba(140,140,220,0.35);
 }
