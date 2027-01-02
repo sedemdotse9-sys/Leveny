@@ -11,3 +11,6 @@ __pycache__/
 # Editor/OS noise
 .DS_Store
 Thumbs.db
+
+# OMDb API key - never commit
+omdb_key.txt

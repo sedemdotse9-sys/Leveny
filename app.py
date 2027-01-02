@@ -22,6 +22,8 @@ tool in a subfolder instead of the repo root), just change it.
 import os
 import re
 import json
+import urllib.parse
+import urllib.request
 from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
 
 from generator import (
@@ -127,8 +129,6 @@ def generate():
     year = f.get("year", "").strip()
     runtime = f.get("runtime", "").strip()
     poster_file = f.get("poster_file", "").strip()
-    background_file = f.get("background_file", "").strip()
-    discover = f.get("discover", "").strip()
 
     errors = []
     if not title:
@@ -151,10 +151,6 @@ def generate():
         errors.append("Runtime must be a number (minutes).")
     if not poster_file:
         errors.append("Poster filename is required (even if the image isn't ready yet).")
-    if not background_file:
-        errors.append("Background filename is required (even if the image isn't ready yet).")
-    if not discover.isdigit():
-        errors.append("Discover page number must be a number.")
 
     html_path = os.path.join(MOVIES_DIR, html_filename)
     css_path = os.path.join(CSS_DIR, css_filename)
@@ -180,9 +176,6 @@ def generate():
         "year": year,
         "runtime": runtime,
         "poster_file": poster_file,
-        "background_file": background_file,
-        "background_path": f"images/backgrounds/{background_file}",
-        "discover": discover,
     }
 
     html_content = build_html(data)
@@ -213,6 +206,73 @@ def generate():
         flash("Entry appended to js/movies.js", "file")
 
     return redirect(url_for("index"))
+
+
+@app.route("/lookup", methods=["GET"])
+def lookup():
+    """Look up a title on OMDb and return IMDb ID, year, runtime and plot."""
+    title = (request.args.get("title") or "").strip()
+    kind = "series" if request.args.get("type") == "series" else "movie"
+    if not title:
+        return jsonify({"error": "Type the title first."}), 400
+
+    year_hint = ""
+    m = re.match(r"^(.*?)\s*\((\d{4})\)$", title)   # "Title (2026)"
+    if m:
+        title, year_hint = m.group(1).strip(), m.group(2)
+
+    key = _omdb_key()
+    if not key:
+        return jsonify({"error": "No OMDb key found. Put your key in omdb_key.txt next to app.py."}), 500
+
+    params = {"apikey": key, "t": title, "type": kind, "plot": "full"}
+    if year_hint:
+        params["y"] = year_hint
+    try:
+        url = "https://www.omdbapi.com/?" + urllib.parse.urlencode(params)
+        with urllib.request.urlopen(url, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        return jsonify({"error": f"Lookup failed: {exc}"}), 502
+
+    if data.get("Response") != "True":
+        return jsonify({"error": data.get("Error", "Not found.")}), 404
+
+    year = re.search(r"\d{4}", data.get("Year") or "")
+    runtime = re.search(r"\d+", data.get("Runtime") or "")
+    plot = data.get("Plot") or ""
+    return jsonify({
+        "title": data.get("Title", title),
+        "imdb_id": data.get("imdbID", "") if data.get("imdbID") != "N/A" else "",
+        "year": year.group(0) if year else "",
+        "runtime": runtime.group(0) if runtime else "",
+        "summary": "" if plot == "N/A" else plot,
+        "genre": _site_genre(data.get("Genre")),
+    })
+
+
+OMDB_GENRE_TO_SITE = {
+    "action": "action", "animation": "animation", "fantasy": "fantasy",
+    "sci-fi": "scifi", "family": "family", "thriller": "thriller",
+    "horror": "horror", "musical": "musical", "romance": "romance", "drama": "drama",
+}
+
+
+def _site_genre(omdb_genres):
+    """Return the first OMDb genre that matches a genre on the site, or ''."""
+    for part in (omdb_genres or "").split(","):
+        key = OMDB_GENRE_TO_SITE.get(part.strip().lower())
+        if key:
+            return key
+    return ""
+
+
+def _omdb_key():
+    key = os.environ.get("OMDB_API_KEY", "").strip()
+    if not key and os.path.isfile(os.path.join(SITE_ROOT, "omdb_key.txt")):
+        with open(os.path.join(SITE_ROOT, "omdb_key.txt"), encoding="utf-8") as fh:
+            key = fh.read().strip()
+    return key
 
 
 @app.route("/check_series", methods=["GET"])
@@ -429,8 +489,6 @@ def generate_series():
     year = f.get("year", "").strip()
     runtime = f.get("runtime", "").strip()
     poster_file = f.get("poster_file", "").strip()
-    background_file = f.get("background_file", "").strip()
-    discover = f.get("discover", "").strip()
 
     if genre not in GENRE_META:
         errors.append("Please choose a valid genre.")
@@ -444,10 +502,6 @@ def generate_series():
         errors.append("Episode runtime must be a number (minutes).")
     if not poster_file:
         errors.append("Poster filename is required (even if the image isn't ready yet).")
-    if not background_file:
-        errors.append("Background filename is required (even if the image isn't ready yet).")
-    if not discover.isdigit():
-        errors.append("Discover page number must be a number.")
 
     if errors:
         for e in errors:
@@ -470,9 +524,6 @@ def generate_series():
         "year": year,
         "runtime": runtime,
         "poster_file": poster_file,
-        "background_file": background_file,
-        "background_path": f"images/backgrounds/{background_file}",
-        "discover": discover,
         "seasons": {season: episodes},
     }
 

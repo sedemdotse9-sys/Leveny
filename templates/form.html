@@ -20,7 +20,7 @@
     color: #f0f0f0;
     min-height: 100vh;
     padding-bottom: 90px;
-    transition: background-color .4s, color .4s;
+    transition: background-color 1.6s cubic-bezier(0.45, 0, 0.55, 1), color 0.6s ease;
   }
   body.light { background-color: #ddeeff; color: #111; }
   body::after {
@@ -185,11 +185,21 @@
     font-family:"Roboto Slab", Rockwell, sans-serif; font-weight:700; font-size:13px;
   }
 </style>
+<style>
+  /* lookup-btn-icon */
+  .lookup-btn { display: inline-flex; align-items: center; margin-top: 6px;
+    padding: 4px 7px; border-radius: 8px; line-height: 0;
+    border: 1px solid rgba(128,128,128,.35); background: transparent;
+    color: inherit; opacity: .7;
+    cursor: pointer; transition: opacity .2s, border-color .2s; }
+  .lookup-btn:hover { opacity: 1; border-color: var(--accent); }
+  .lookup-btn:disabled { opacity: .4; cursor: default; }
+</style>
 </head>
 <body>
 <div id="hdr">
   <span class="logo">Leveny</span>
-  <button id="themeToggle" onclick="document.body.classList.toggle('light')">🌙</button>
+  <button id="themeToggle" onclick="toggleTheme()">🌙</button>
 </div>
 
 <main>
@@ -214,6 +224,8 @@
       <label id="titleLabel">Movie Title</label>
       <input type="text" name="title" id="titleInput" placeholder="e.g. Transformers One" required autocomplete="off">
       <datalist id="seriesTitleList"></datalist>
+      <button type="button" id="lookupBtn" class="lookup-btn" title="Look up IMDb details" aria-label="Look up IMDb details"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button>
+      <div class="hint" id="lookupStatus"></div>
       <div class="hint" id="titleHint" style="display:none;">Type the series name — if it already exists on the site, this form will switch to adding new episodes to it instead of recreating it.</div>
     </div>
 
@@ -277,17 +289,8 @@
           <input type="text" name="poster_file" id="posterFilename" placeholder="transformers_one.jpg">
           <div class="hint">images/posters/&lt;this&gt; — fine if the file doesn't exist yet.</div>
         </div>
-        <div class="field">
-          <label>Background filename</label>
-          <input type="text" name="background_file" id="backgroundFilename" placeholder="transformers_one_backg.jpg">
-          <div class="hint">images/backgrounds/&lt;this&gt;</div>
-        </div>
       </div>
 
-      <div class="field">
-        <label>Discover page number</label>
-        <input type="number" name="discover" id="movieDiscover" placeholder="4">
-      </div>
     </div>
 
     <!-- ============== SERIES: NEW-SERIES-ONLY FIELDS ================ -->
@@ -330,17 +333,8 @@
           <input type="text" name="poster_file" id="seriesPosterFilename" placeholder="breaking_bad.jpg">
           <div class="hint">images/posters/&lt;this&gt;</div>
         </div>
-        <div class="field">
-          <label>Background filename</label>
-          <input type="text" name="background_file" id="seriesBackgroundFilename" placeholder="breaking_bad_backg.jpg">
-          <div class="hint">images/backgrounds/&lt;this&gt;</div>
-        </div>
       </div>
 
-      <div class="field">
-        <label>Discover page number</label>
-        <input type="number" name="discover" id="seriesDiscover" placeholder="4">
-      </div>
     </div>
 
     <!-- ======== SERIES: SEASON / EPISODES (new + existing) ========= -->
@@ -396,12 +390,11 @@
 
 <script>
   // ------------------------------------------------------------------
-  // Auto-generate html/poster/background filenames from the title,
+  // Auto-generate html/poster filenames from the title,
   // mirroring the site's existing convention:
   //   "Around The World In 80 Days"
   //     -> around_the_world_in_80_days_movie.html
   //     -> around_the_world_in_80_days.jpg
-  //     -> around_the_world_in_80_days_backg.jpg
   // Runs of non [a-z0-9'] chars collapse to a single underscore;
   // apostrophes are kept (matches e.g. the_devil's_mouth_movie.html).
   // ------------------------------------------------------------------
@@ -415,22 +408,19 @@
   const titleInput  = document.getElementById('titleInput');
   const htmlField   = document.getElementById('htmlFilename');
   const posterField = document.getElementById('posterFilename');
-  const bgField     = document.getElementById('backgroundFilename');
 
   // Track whether the user has manually typed into a field —
   // once they do, we stop overwriting it on further title changes.
-  const dirty = { html: false, poster: false, background: false };
+  const dirty = { html: false, poster: false };
 
   htmlField.addEventListener('input', () => { dirty.html = true; });
   posterField.addEventListener('input', () => { dirty.poster = true; });
-  bgField.addEventListener('input', () => { dirty.background = true; });
 
   function autofillMovieFilenames() {
     const slug = slugify(titleInput.value);
     if (!slug) return;
     if (!dirty.html) htmlField.value = slug + '_movie.html';
     if (!dirty.poster) posterField.value = slug + '.jpg';
-    if (!dirty.background) bgField.value = slug + '_backg.jpg';
   }
 
   // ------------------------------------------------------------------
@@ -569,7 +559,7 @@
               'Whatever you add below will be merged into it. The show\u2019s IMDb ID ' +
               'stays the same for every episode. Each episode can have its own summary, year and ' +
               'runtime \u2014 leave one blank to reuse the show\u2019s. ' +
-              'Genre, poster and background stay as they are.';
+              'Genre and poster stay as they are.';
 
             document.getElementById('seasonInput').value = highestSeason;
             defaultNextEpisode = nextEpisode;
@@ -863,6 +853,95 @@
   }
 
   applyMode();
+</script>
+<script>
+  /* SLIDE_COLOURS: the homepage's slideshow colour cycle (js/mobile.js).
+     Every 15 seconds the accent changes; in light mode the page background
+     takes that slide's soft colour, in dark mode it stays #0D0D0D. */
+  const SLIDE_COLOURS = [
+    { accent: '#00A8FF', softBg: '#c8e8ff', glow: 'rgba(0,168,255,0.45)', dim: 'rgba(0,168,255,0.12)' },
+    { accent: '#FFD600', softBg: '#fff4b0', glow: 'rgba(255,214,0,0.45)', dim: 'rgba(255,214,0,0.12)' },
+    { accent: '#00FF7F', softBg: '#b6ffd8', glow: 'rgba(0,255,127,0.45)', dim: 'rgba(0,255,127,0.12)' },
+    { accent: '#FF2D2D', softBg: '#ffc4c4', glow: 'rgba(255,45,45,0.45)', dim: 'rgba(255,45,45,0.12)' },
+    { accent: '#A0AEC0', softBg: '#dce2ea', glow: 'rgba(160,174,192,0.40)', dim: 'rgba(160,174,192,0.10)' },
+    { accent: '#FF6B00', softBg: '#ffd9b0', glow: 'rgba(255,107,0,0.45)', dim: 'rgba(255,107,0,0.12)' },
+    { accent: '#BF5FFF', softBg: '#e8c8ff', glow: 'rgba(191,95,255,0.45)', dim: 'rgba(191,95,255,0.12)' }
+  ];
+  const COLOUR_INTERVAL = 15000;
+  let colourIdx = 0;
+
+  function paintColours() {
+    const s = SLIDE_COLOURS[colourIdx];
+    const root = document.documentElement.style;
+    root.setProperty('--accent', s.accent);
+    root.setProperty('--accent-glow', s.glow);
+    root.setProperty('--accent-dim', s.dim);
+    document.body.style.backgroundColor =
+      document.body.classList.contains('light') ? s.softBg : '#0D0D0D';
+  }
+
+  function toggleTheme() {
+    document.body.classList.toggle('light');
+    paintColours();
+  }
+
+  paintColours();
+  setInterval(() => {
+    colourIdx = (colourIdx + 1) % SLIDE_COLOURS.length;
+    paintColours();
+  }, COLOUR_INTERVAL);
+</script>
+<script>
+  /* LOOKUP_TITLE: fills IMDb ID, summary, year, runtime and genre from OMDb via /lookup,
+     and lists any field OMDb does not have. */
+  (function () {
+    const btn = document.getElementById('lookupBtn');
+    const status = document.getElementById('lookupStatus');
+    if (!btn) return;
+    const ids = {
+      movie:  { imdb: 'movieImdb',  summary: 'movieSummary',  year: 'movieYear',  runtime: 'movieRuntime',  genre: 'movieGenre' },
+      series: { imdb: 'seriesImdb', summary: 'seriesSummary', year: 'seriesYear', runtime: 'seriesRuntime', genre: 'seriesGenre' }
+    };
+    const isSeries = () => document.getElementById('modeSeriesBtn').classList.contains('active');
+    const setStatus = (msg, bad) => {
+      status.textContent = msg;
+      status.style.color = bad ? '#ff6b6b' : '';
+    };
+
+    btn.addEventListener('click', async () => {
+      const title = document.getElementById('titleInput').value.trim();
+      if (!title) { setStatus('Type the title first.', true); return; }
+      const kind = isSeries() ? 'series' : 'movie';
+      setStatus('Looking up...');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/lookup?' + new URLSearchParams({ title: title, type: kind }));
+        const data = await res.json();
+        if (!res.ok) { setStatus(data.error || 'Lookup failed.', true); return; }
+        const f = ids[kind];
+        const fill = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+        fill(f.imdb, data.imdb_id);
+        fill(f.summary, data.summary);
+        fill(f.year, data.year);
+        fill(f.runtime, data.runtime);
+        fill(f.genre, data.genre);
+        const missing = [];
+        if (!data.imdb_id) missing.push('IMDb ID');
+        if (!data.summary) missing.push('summary');
+        if (!data.year) missing.push('year');
+        if (!data.runtime) missing.push('runtime');
+        if (!data.genre) missing.push('genre');
+        setStatus('Filled from OMDb: ' + data.title + (data.year ? ' (' + data.year + ')' : '') +
+                  (missing.length
+                     ? '. Not on OMDb, so fill these in by hand: ' + missing.join(', ') + '.'
+                     : '. Check the details before saving.'));
+      } catch (e) {
+        setStatus('Lookup failed: ' + e.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  })();
 </script>
 </body>
 </html>

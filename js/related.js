@@ -137,7 +137,7 @@
     function desktopCard(m) {
         return `
             <div class="related-card">
-                <a href="${relatedLink(m)}" class="poster" style="background-image: url('../${m.background}');"></a>
+                <a href="${relatedLink(m)}" class="poster" style="background-image: url('../${m.background || m.poster}');"></a>
                 <p class="related-title">${m.title} <span class="type-tag">| ${typeLabel(m)}</span></p>
             </div>
         `;
