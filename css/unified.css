@@ -185,3 +185,31 @@ body #mobileGenresPanel .mob-genre-item:active, body #mobGenrePanel .mob-genre-p
 body #grGenrePanel .mob-genre-pill:active {
     transform: scale(0.95); background: rgba(100,100,200,0.18); border-color: rgba(140,140,220,0.35);
 }
+
+/* DESKTOP-FIXES */
+/* no stretch past the top or bottom of the page on desktop */
+@media screen and (min-width: 1025px) {
+    html, body { overscroll-behavior-y: none; }
+}
+
+/* desktop Genres slide-up uses the page's accent colour, not lavender */
+@media screen and (min-width: 1025px) {
+    body #mobileGenresPanel, body #mobGenrePanel, body #grGenrePanel {
+        border-top: 1px solid var(--accent-dim, rgba(0,168,255,0.12)) !important;
+        box-shadow: 0 -8px 40px rgba(0,0,0,0.70),
+                    0 0 40px var(--accent-glow, rgba(0,168,255,0.45)) !important;
+    }
+    body #mobileGenresPanel h3, body #mobGenrePanel h3, body #grGenrePanel h3 {
+        color: var(--accent, #00A8FF) !important;
+        text-shadow: 0 0 14px var(--accent-glow, rgba(0,168,255,0.45)) !important;
+    }
+    body #mobileGenresPanel .mob-genre-item, body #mobGenrePanel .mob-genre-pill,
+    body #grGenrePanel .mob-genre-pill {
+        border: 1px solid var(--accent-dim, rgba(0,168,255,0.12)) !important;
+    }
+    body #mobileGenresPanel .mob-genre-item:active, body #mobGenrePanel .mob-genre-pill:active,
+    body #grGenrePanel .mob-genre-pill:active {
+        background: var(--accent-dim, rgba(0,168,255,0.12)) !important;
+        border-color: var(--accent, #00A8FF) !important;
+    }
+}
