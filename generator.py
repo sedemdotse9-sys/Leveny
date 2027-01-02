@@ -413,10 +413,10 @@ CSS_TEMPLATE = """@import url('https://fonts.googleapis.com/css2?family=Roboto+S
       --mob-accent-soft: __SOFT_BG__;
     }
 
-    /* ---- DESKTOP background image ---- */
+    /* ---- DESKTOP page colour ---- */
     body {
       font-family: Verdana, Geneva, Tahoma, sans-serif;
-      background: url(../__BACKGROUND_PATH__) center/cover fixed no-repeat;
+      background-color: #0D0D0D;
       color: #f5f5f5;
       position: relative;
     }
@@ -1117,7 +1117,6 @@ def build_css(data):
     css = css.replace("__ACCENT_DIM_LIGHT__", rgba(accent, 0.20))
     css = css.replace("__ACCENT_DIM__", rgba(accent, 0.13))
     css = css.replace("__SOFT_BG__", soft_tint(accent))
-    css = css.replace("__BACKGROUND_PATH__", data["background_path"])
     css = css.replace("__ACCENT__", accent)
     return unify_css(css)
 
@@ -1129,9 +1128,7 @@ def build_movies_js_entry(data):
         f'    {{ title: "{title_escaped}", '
         f'href: "../movies/{data["html_filename"]}", '
         f'genre: "{data["genre"]}", '
-        f'poster: "images/posters/{data["poster_file"]}", '
-        f'discover: {data["discover"]} , '
-        f'background: "images/backgrounds/{data["background_file"]}"}},'
+        f'poster: "images/posters/{data["poster_file"]}"}},'
     )
 
 
@@ -1455,8 +1452,6 @@ def _series_json_blob(data):
             "year": data["year"],
             "runtime": data["runtime"],
             "poster_file": data["poster_file"],
-            "background_file": data["background_file"],
-            "discover": data["discover"],
             "css_filename": data["css_filename"],
             "html_filename": data["html_filename"],
             "imdb_id": data["imdb_id"],
@@ -1626,7 +1621,5 @@ def build_movies_js_entry_series(data):
         f'href: "../series/{data["html_filename"]}", '
         f'genre: "{data["genre"]}", '
         f'type: "series", '
-        f'poster: "images/posters/{data["poster_file"]}", '
-        f'discover: {data["discover"]} , '
-        f'background: "images/backgrounds/{data["background_file"]}"}},'
+        f'poster: "images/posters/{data["poster_file"]}"}},'
     )
