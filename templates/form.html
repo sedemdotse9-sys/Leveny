@@ -184,6 +184,15 @@
     background: var(--accent-dim); color: var(--accent); border:1px dashed var(--accent);
     font-family:"Roboto Slab", Rockwell, sans-serif; font-weight:700; font-size:13px;
   }
+  /* smooth colour fade: the slideshow accent animates instead of jumping */
+  @property --accent { syntax: '<color>'; inherits: true; initial-value: #00A8FF; }
+  @property --accent-glow { syntax: '<color>'; inherits: true; initial-value: rgba(0,168,255,0.45); }
+  @property --accent-dim { syntax: '<color>'; inherits: true; initial-value: rgba(0,168,255,0.12); }
+  :root {
+    transition: --accent 1.6s cubic-bezier(0.45,0,0.55,1),
+                --accent-glow 1.6s cubic-bezier(0.45,0,0.55,1),
+                --accent-dim 1.6s cubic-bezier(0.45,0,0.55,1);
+  }
 </style>
 <style>
   /* lookup-btn-icon */
